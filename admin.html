@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - HKBP Dame Rosinton</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6',
+                        accent: '#d4af37',
+                        gold: '#c9a227',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-500 to-blue-700">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-2xl p-8 max-w-md w-full mx-4">
+            <div class="text-center mb-8">
+                <img src="assets/logo.png" alt="HKBP Logo" class="h-20 w-20 mx-auto mb-4 object-contain" onerror="this.style.display='none'">
+                <h1 class="font-serif text-2xl font-bold text-primary dark:text-blue-400">Admin Login</h1>
+                <p class="text-gray-600 dark:text-gray-300 mt-2">HKBP Dame Rosinton</p>
+            </div>
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-2">Username</label>
+                    <input type="text" id="adminUsername" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:text-white" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2">Password</label>
+                    <input type="password" id="adminPassword" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:text-white" required>
+                </div>
+                <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white py-3 rounded-lg transition font-semibold">Login</button>
+            </form>
+            <div class="mt-6 text-center">
+                <a href="index.html" class="text-sm text-gray-500 hover:text-primary transition">← Kembali ke Website</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard (Hidden by default) -->
+    <div id="dashboardPage" class="hidden min-h-screen">
+        <!-- Header -->
+        <header class="bg-primary text-white shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-3">
+                        <img src="assets/logo.png" alt="HKBP Logo" class="h-10 w-10 object-contain" onerror="this.style.display='none'">
+                        <div>
+                            <h1 class="font-serif text-xl font-bold">Admin Dashboard</h1>
+                            <p class="text-sm text-blue-200">HKBP Dame Rosinton</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span id="welcomeUser" class="text-sm"></span>
+                        <button id="logoutBtn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition text-sm">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">Total Warta</p>
+                            <p id="totalWarta" class="text-3xl font-bold text-primary dark:text-blue-400">0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-primary dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">Total Galeri</p>
+                            <p id="totalGaleri" class="text-3xl font-bold text-green-600 dark:text-green-400">0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">Total Renungan</p>
+                            <p id="totalRenungan" class="text-3xl font-bold text-purple-600 dark:text-purple-400">0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Forms -->
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- Upload Warta -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <h3 class="font-serif text-xl font-bold mb-4 text-primary dark:text-blue-400">Upload Warta Jemaat</h3>
+                    <form id="uploadWartaForm">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Judul</label>
+                            <input type="text" id="wartaJudul" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:text-white" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Kategori</label>
+                            <select id="wartaKategori" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:text-white" required>
+                                <option value="ibadah">Ibadah</option>
+                                <option value="pengumuman">Pengumuman</option>
+                                <option value="kegiatan">Kegiatan</option>
+                                <option value="keuangan">Keuangan</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Isi Warta</label>
+                            <textarea id="wartaIsi" placeholder="Liturgi, Pengumuman, Jadwal, Keuangan..." rows="4" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:text-white" required></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Upload PDF/Gambar (Opsional)</label>
+                            <input type="file" id="wartaFile" accept=".pdf,image/*" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white">
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white py-3 rounded-lg transition font-semibold">Upload Warta</button>
+                    </form>
+                </div>
+
+                <!-- Upload Galeri -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <h3 class="font-serif text-xl font-bold mb-4 text-primary dark:text-blue-400">Upload Galeri</h3>
+                    <form id="uploadGaleriForm">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Judul</label>
+                            <input type="text" id="galeriJudul" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:text-white" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Deskripsi</label>
+                            <input type="text" id="galeriDeskripsi" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:text-white">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Upload Foto/Video</label>
+                            <input type="file" id="galeriFile" accept="image/*,video/*" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white" required>
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white py-3 rounded-lg transition font-semibold">Upload ke Galeri</button>
+                    </form>
+                </div>
+
+                <!-- Upload Renungan -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <h3 class="font-serif text-xl font-bold mb-4 text-primary dark:text-blue-400">Upload Renungan</h3>
+                    <form id="uploadRenunganForm">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Judul Renungan</label>
+                            <input type="text" id="renunganJudul" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:text-white" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Isi Renungan</label>
+                            <textarea id="renunganIsi" placeholder="Tulis renungan di sini..." rows="4" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:text-white" required></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Penulis</label>
+                            <input type="text" id="renunganPenulis" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:text-white" value="Pdt. Kerenius Eka Putra Nainggolan">
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white py-3 rounded-lg transition font-semibold">Upload Renungan</button>
+                    </form>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <h3 class="font-serif text-xl font-bold mb-4 text-primary dark:text-blue-400">Aktivitas Terbaru</h3>
+                    <div id="recentActivity" class="space-y-3">
+                        <p class="text-gray-500 dark:text-gray-400 text-sm">Belum ada aktivitas</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

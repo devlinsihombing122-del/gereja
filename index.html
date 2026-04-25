@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HKBP Dame Rosinton - Gereja Batam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6',
+                        accent: '#d4af37',
+                        gold: '#c9a227',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.85) 0%, rgba(59, 130, 246, 0.75) 100%),
+                        url('assets/gereja.jpg') center/cover;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="font-sans bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <img src="assets/logo.png" alt="HKBP Logo" class="h-12 w-12 object-contain" onerror="this.style.display='none'">
+                    <span class="font-serif font-bold text-xl text-primary dark:text-blue-400">HKBP Dame Rosinton</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#beranda" class="hover:text-primary dark:hover:text-blue-400 transition">Beranda</a>
+                    <a href="#profil" class="hover:text-primary dark:hover:text-blue-400 transition">Profil</a>
+                    <a href="#jadwal" class="hover:text-primary dark:hover:text-blue-400 transition">Jadwal Ibadah</a>
+                    <a href="#warta" class="hover:text-primary dark:hover:text-blue-400 transition">Warta Jemaat</a>
+                    <a href="#pelayanan" class="hover:text-primary dark:hover:text-blue-400 transition">Pelayanan</a>
+                    <a href="#lingkungan" class="hover:text-primary dark:hover:text-blue-400 transition">Lingkungan</a>
+                    <a href="#galeri" class="hover:text-primary dark:hover:text-blue-400 transition">Galeri</a>
+                    <a href="#renungan" class="hover:text-primary dark:hover:text-blue-400 transition">Renungan</a>
+                    <a href="#kontak" class="hover:text-primary dark:hover:text-blue-400 transition">Kontak</a>
+                    <button id="darkModeToggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                        <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </button>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t">
+            <div class="px-4 py-3 space-y-2">
+                <a href="#beranda" class="block py-2 hover:text-primary">Beranda</a>
+                <a href="#profil" class="block py-2 hover:text-primary">Profil</a>
+                <a href="#jadwal" class="block py-2 hover:text-primary">Jadwal Ibadah</a>
+                <a href="#warta" class="block py-2 hover:text-primary">Warta Jemaat</a>
+                <a href="#pelayanan" class="block py-2 hover:text-primary">Pelayanan</a>
+                <a href="#lingkungan" class="block py-2 hover:text-primary">Lingkungan</a>
+                <a href="#galeri" class="block py-2 hover:text-primary">Galeri</a>
+                <a href="#renungan" class="block py-2 hover:text-primary">Renungan</a>
+                <a href="#kontak" class="block py-2 hover:text-primary">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-bg min-h-screen flex items-center justify-center text-white pt-16">
+        <div class="text-center px-4 fade-in">
+            <img src="assets/logo.png" alt="HKBP Logo" class="h-24 w-24 mx-auto mb-6 object-contain rounded-full bg-white/20 p-2" onerror="this.style.display='none'">
+            <h1 class="font-serif text-4xl md:text-6xl font-bold mb-4">Selamat Datang di HKBP Dame Rosinton</h1>
+            <p class="text-xl md:text-2xl mb-8 text-blue-100">"Menjadi terang dan berkat bagi sesama"</p>
+            <a href="#warta" class="inline-block bg-accent hover:bg-gold text-white font-semibold px-8 py-4 rounded-full text-lg transition transform hover:scale-105 shadow-lg">
+                Lihat Warta Jemaat
+            </a>
+        </div>
+    </section>
+
+    <!-- Profil Gereja -->
+    <section id="profil" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-center mb-12 text-primary dark:text-blue-400">Profil Gereja</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-center md:text-left">
+                    <h3 class="font-serif text-2xl font-bold mb-4">HKBP Dame Rosinton</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                        Gereja HKBP Dame Rosinton hadir sebagai rumah ibadah bagi jemaat di Batu Aji Lama, Batam. 
+                        Kami berkomitmen untuk melayani Tuhan dan sesama dengan kasih, menjadi terang dan berkat 
+                        bagi lingkungan sekitar. Melalui berbagai pelayanan dan kegiatan, kami berusaha membangun 
+                        iman jemaat dan memberikan dampak positif bagi masyarakat.
+                    </p>
+                    <div class="space-y-3">
+                        <p class="flex items-center text-gray-700 dark:text-gray-300">
+                            <svg class="w-5 h-5 mr-3 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            2XPP+9WR, Tembesi, Kec. Sagulung, Kota Batam, Kepulauan Riau 29424
+                        </p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <img src="assets/pendeta.jpg" alt="Pendeta Kerenius Eka Putra Nainggolan" class="w-64 h-64 mx-auto rounded-full object-cover shadow-xl border-4 border-accent" onerror="this.src='https://via.placeholder.com/256?text=Pendeta'">
+                    <h4 class="font-serif text-xl font-bold mt-6 text-primary dark:text-blue-400">Kerenius Eka Putra Nainggolan</h4>
+                    <p class="text-accent font-semibold">Pendeta Fungsional</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jadwal Ibadah Minggu -->
+    <section id="jadwal" class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-center mb-12 text-primary dark:text-blue-400">Jadwal Ibadah Minggu</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Sekolah Minggu -->
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg shadow-lg p-6 text-white card-hover fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="font-serif text-xl font-bold">Sekolah Minggu</h3>
+                            <p class="text-blue-100">Anak-anak</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/20 rounded-lg p-4">
+                        <p class="text-2xl font-bold">07.00 - 08.15</p>
+                        <p class="text-sm text-blue-100 mt-1">WIB</p>
+                    </div>
+                </div>
+
+                <!-- Ibadah Bahasa Indonesia -->
+                <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-lg shadow-lg p-6 text-white card-hover fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="font-serif text-xl font-bold">Ibadah Umum</h3>
+                            <p class="text-green-100">Bahasa Indonesia</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/20 rounded-lg p-4">
+                        <p class="text-2xl font-bold">08.30 - 10.00</p>
+                        <p class="text-sm text-green-100 mt-1">WIB</p>
+                    </div>
+                </div>
+
+                <!-- Ibadah Bahasa Batak -->
+                <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg shadow-lg p-6 text-white card-hover fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="font-serif text-xl font-bold">Ibadah Umum</h3>
+                            <p class="text-purple-100">Bahasa Batak</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/20 rounded-lg p-4">
+                        <p class="text-2xl font-bold">10.30 - 12.00</p>
+                        <p class="text-sm text-purple-100 mt-1">WIB</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <p class="text-gray-600 dark:text-gray-300">
+                    <svg class="w-5 h-5 inline mr-2 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Setiap Minggu di HKBP Dame Rosinton
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Warta Jemaat -->
+    <section id="warta" class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-center mb-12 text-primary dark:text-blue-400">Warta Jemaat</h2>
+            
+            <!-- Search & Filter -->
+            <div class="mb-8 flex flex-col md:flex-row gap-4">
+                <input type="text" id="searchWarta" placeholder="Cari warta..." class="flex-1 px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary dark:bg-gray-800 dark:text-white">
+                <select id="filterKategori" class="px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary dark:bg-gray-800 dark:text-white">
+                    <option value="">Semua Kategori</option>
+                    <option value="ibadah">Ibadah</option>
+                    <option value="pengumuman">Pengumuman</option>
+                    <option value="kegiatan">Kegiatan</option>
+                    <option value="keuangan">Keuangan</option>
+                </select>
+            </div>
+
+            <!-- Warta List -->
+            <div id="wartaList" class="space-y-6">
+                <!-- Warta items will be loaded here -->
+            </div>
+
+            <!-- Load More -->
+            <div class="text-center mt-8">
+                <button id="loadMoreWarta" class="bg-primary hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition">
+                    Muat Lebih Banyak
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Struktur Pelayanan -->
+    <section id="pelayanan" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-center mb-4 text-primary dark:text-blue-400">Struktur Pelayanan</h2>
+            <p class="text-center text-gray-600 dark:text-gray-300 mb-12">Sintua - 20 Orang</p>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full bg-white dark:bg-gray-900 rounded-lg shadow-lg overflow-hidden">
+                    <thead class="bg-primary text-white">
+                        <tr>
+                            <th class="px-6 py-4 text-left font-semibold">Nama</th>
+                            <th class="px-6 py-4 text-left font-semibold">Jabatan/Tugas</th>
+                            <th class="px-6 py-4 text-left font-semibold">Tanggal Dilantik</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sintuaTable" class="divide-y divide-gray-200 dark:divide-gray-700">
+                        <!-- Sintua data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lingkungan / Wijk -->
+    <section id="lingkungan" class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-center mb-12 text-primary dark:text-blue-400">Lingkungan / Wijk</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="wijkGrid">
+                <!-- Wijk cards will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-center mb-12 text-primary dark:text-blue-400">Galeri</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="galeriGrid">
+                <!-- Gallery items will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Renungan -->
+    <section id="renungan" class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-center mb-12 text-primary dark:text-blue-400">Renungan Harian</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="renunganGrid">
+                <!-- Renungan items will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-center mb-12 text-primary dark:text-blue-400">Hubungi Kami</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <div class="bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6 mb-6">
+                        <h3 class="font-serif text-xl font-bold mb-4 text-primary dark:text-blue-400">Alamat</h3>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            2XPP+9WR, Tembesi, Kec. Sagulung<br>
+                            Kota Batam, Kepulauan Riau 29424
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6 mb-6">
+                        <h3 class="font-serif text-xl font-bold mb-4 text-primary dark:text-blue-400">WhatsApp</h3>
+                        <a href="https://wa.me/6281234567890" target="_blank" class="inline-flex items-center text-green-600 hover:text-green-700 font-semibold">
+                            <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                            </svg>
+                            Hubungi via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.123456789!2d103.95!3d1.05!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s2XPP%2B9WR!5e0!3m2!1sid!2sid!4v1234567890"
+                        width="100%" 
+                        height="300" 
+                        style="border:0; border-radius: 8px;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="font-serif text-xl mb-2">HKBP Dame Rosinton</p>
+            <p class="text-blue-200 mb-4">"Menjadi terang dan berkat bagi sesama"</p>
+            <p class="text-sm text-blue-300">&copy; 2024 HKBP Dame Rosinton. Semua hak dilindungi.</p>
+            <div class="mt-4">
+                <a href="admin.html" class="text-sm text-blue-300 hover:text-white transition">Admin Login</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
